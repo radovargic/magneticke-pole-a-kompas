@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1523">
+  <title>Magnetické pole a kompas</title>
+  <meta name="description" content="Interaktívna simulácia: ako železné predmety deformujú magnetické pole Zeme a odkláňajú strelku kompasu.">
+  <style>
+:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#eaf1f7;background:#081321;font-synthesis:none}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 70% -15%,#173555 0,#0b1929 38%,#081321 75%);min-height:100vh}.app-shell{max-width:1560px;margin:auto;padding:36px 34px 58px}.masthead{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin-bottom:31px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:.19em;color:#63d2cb;margin:0 0 10px}.masthead h1{font-size:clamp(32px,4.2vw,58px);line-height:1.04;letter-spacing:-.045em;margin:0 0 12px;font-weight:760}.intro{max-width:640px;color:#adbecd;font-size:16px;line-height:1.5;margin:0}.north-mark{color:#65d6cc;display:flex;align-items:center;gap:10px;white-space:nowrap;padding:11px 13px;border:1px solid #295761;border-radius:30px;background:#102c3a;font-size:11px;letter-spacing:.12em}.north-mark span{font-size:24px;line-height:14px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:18px;align-items:start}.stage-panel,.controls-panel,.explanation{background:#101f30;border:1px solid #263b4c;box-shadow:0 18px 50px #0002;border-radius:18px}.stage-panel{overflow:hidden}.panel-topline{display:flex;align-items:end;justify-content:space-between;gap:18px;padding:21px 24px 18px}.panel-topline h2,.controls-heading h2,.explanation h2{font-size:21px;margin:0;letter-spacing:-.025em}.legend{display:flex;flex-wrap:wrap;gap:15px;color:#9cafbf;font-size:12px;padding-bottom:3px}.legend span{display:flex;align-items:center;gap:7px}.swatch{display:inline-block;width:15px;height:9px;border-radius:3px}.swatch.line{height:2px;background:#78d8e9}.swatch.iron{background:#cc8d60}.swatch.compass{width:10px;height:10px;border-radius:50%;background:#f0d482}.canvas-wrap{position:relative;margin:0 15px;border-radius:12px;overflow:hidden;background:#071a29;border:1px solid #25445b;aspect-ratio:3/2}canvas{display:block;width:100%;height:100%;touch-action:none}.canvas-hint,.calc-badge{position:absolute;pointer-events:none;color:#aec1ca;background:#0b2130db;border:1px solid #2c5262;border-radius:7px;padding:7px 10px;font-size:11px}.canvas-hint{bottom:13px;left:13px}.calc-badge{top:13px;right:13px;color:#6bdbca}.readout-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#243b4a;margin-top:15px}.readout{background:#102131;padding:17px 18px 19px;min-width:0}.readout span,.readout small{display:block;color:#93aabc;font-size:11px}.readout strong{display:block;font-size:24px;letter-spacing:-.03em;margin:6px 0 3px;color:#ebf5f6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.readout.status strong{font-size:17px;color:#65d6cc;margin-top:11px}.controls-panel{padding:23px 21px 19px}.controls-heading{padding:0 0 16px}.control-section{border-top:1px solid #2a4050;padding:18px 0 17px}.control-section h3{font-size:14px;margin:0 0 16px;color:#dcebf2}.section-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.section-header h3{margin:0}.button{background:#1c3748;color:#e9f5f5;border:1px solid #3b6070;border-radius:8px;padding:8px 11px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}.button:hover{background:#285266}.button.subtle{color:#7de1d5}.button.reset{width:100%;margin-top:14px;padding:10px}.object-list{display:flex;flex-direction:column;gap:7px}.object-row{display:flex;align-items:center;gap:8px;border:1px solid #34546a;border-radius:9px;padding:7px;background:#152b3e}.object-row.active{border-color:#66d2c8;background:#173b47}.object-select{flex:1;text-align:left;background:none;border:0;color:#f1f4f5;font:inherit;font-size:12px;cursor:pointer;padding:5px}.object-swatch{width:11px;height:11px;border-radius:2px;background:#ca8f65;display:inline-block;margin-right:6px}.remove-object{border:0;background:transparent;color:#a6b8c7;font-size:17px;cursor:pointer;padding:2px 5px}.remove-object:hover{color:#ffad91}.microcopy{color:#829baa;font-size:11px;line-height:1.5;margin:11px 0 0}.control-label,.range-heading{font-size:12px;color:#b7cbd7}.control-label{display:block;margin:0 0 7px}.range-heading{display:flex;justify-content:space-between;align-items:center;margin:16px 0 7px}.range-heading output{color:#79dace;font-weight:700;font-variant-numeric:tabular-nums}select{width:100%;background:#142b3c;border:1px solid #395468;border-radius:7px;color:#edf4f6;padding:9px;font:inherit;font-size:12px}input[type=range]{width:100%;accent-color:#66d1c8;height:5px;cursor:pointer}.check{display:flex;align-items:center;gap:10px;font-size:12px;color:#c5d4dc;margin:10px 0;cursor:pointer}.check input{accent-color:#65d6cc}.final-section{padding-bottom:0}.explanation{display:grid;grid-template-columns:235px 1fr;gap:34px;margin-top:18px;padding:29px 32px}.explanation-copy{display:grid;grid-template-columns:1fr 1fr;gap:16px 25px}.explanation p{margin:0;color:#acc0ce;font-size:13px;line-height:1.65}.explanation strong{color:#e5f3f5}.explanation .limitation{grid-column:1/-1;color:#809aac;border-top:1px solid #2b4655;padding-top:13px;font-size:11px}@media(max-width:1100px){.layout{grid-template-columns:minmax(0,1fr) 280px}.readout-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:790px){.app-shell{padding:22px 14px 35px}.masthead{display:block}.north-mark{display:inline-flex;margin-top:17px}.layout{display:block}.controls-panel{margin-top:16px}.explanation{grid-template-columns:1fr;padding:24px;gap:16px}.explanation-copy{grid-template-columns:1fr}}@media(max-width:520px){.panel-topline{display:block}.legend{margin-top:13px}.canvas-wrap{margin:0 9px}.canvas-hint{display:none}.readout{padding:14px}.readout strong{font-size:20px}.readout.status strong{font-size:15px}}
+
+</style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="masthead">
+      <div>
+        <p class="eyebrow">INTERAKTÍVNA FYZIKÁLNA SIMULÁCIA</p>
+        <h1>Keď železo zmení sever</h1>
+        <p class="intro">Posúvajte železný predmet a kompas. Sledujte, ako sa lokálne pole odkloní od geomagnetického severu.</p>
+      </div>
+      <div class="north-mark" aria-label="Sever Zeme smeruje nahor"><span>↑</span><strong>SEVER ZEME</strong></div>
+    </header>
+
+    <main class="layout">
+      <section class="stage-panel" aria-labelledby="scene-title">
+        <div class="panel-topline">
+          <div><p class="eyebrow">MODEL 2D · POHĽAD ZHORA</p><h2 id="scene-title">Magnetické pole</h2></div>
+          <div class="legend"><span><i class="swatch line"></i> siločiary B</span><span><i class="swatch iron"></i> železo</span><span><i class="swatch compass"></i> kompas</span></div>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="fieldCanvas" aria-label="Mapa magnetického poľa so železnými predmetmi a kompasom"></canvas>
+          <div class="canvas-hint">Ťahajte predmet alebo kompas po ploche</div>
+          <div id="calcBadge" class="calc-badge" aria-live="polite">Pripravené</div>
+        </div>
+        <div class="readout-grid">
+          <div class="readout"><span>Odchýlka kompasu</span><strong id="deviation">0,0°</strong><small>od geomagnetického severu</small></div>
+          <div class="readout"><span>Lokálna intenzita</span><strong id="localField">21,0 µT</strong><small>v polohe kompasu</small></div>
+          <div class="readout"><span>Smer strelky</span><strong id="bearing">0,0°</strong><small>v smere hodinových ručičiek</small></div>
+          <div class="readout status"><span>Správanie</span><strong id="behavior">Ukazuje na sever</strong><small id="behaviorDetail">mimo výrazného rušenia</small></div>
+        </div>
+      </section>
+
+      <aside class="controls-panel" aria-labelledby="controls-title">
+        <div class="controls-heading"><p class="eyebrow">NASTAVENIA MODELU</p><h2 id="controls-title">Experiment</h2></div>
+        <div class="control-section">
+          <div class="section-header"><h3>Predmety</h3><button id="addObject" class="button subtle" type="button">+ Pridať</button></div>
+          <div id="objectList" class="object-list"></div>
+          <p class="microcopy">Model predpokladá, že každý predmet má rovnaký prierez po celej výške. Všetky predmety sú vysoké vzhľadom na zobrazenú oblasť.</p>
+        </div>
+        <div class="control-section">
+          <h3>Vybraný predmet</h3>
+          <label class="control-label" for="shape">Tvar</label>
+          <select id="shape">
+            <option value="rect">Obdĺžnikový stĺp</option>
+            <option value="circle">Valcový stĺp</option>
+            <option value="triangle">Trojuholníkový stĺp</option>
+            <option value="star">Päťcípa hviezdica</option>
+            <option value="semicircle">Polkruhový stĺp</option>
+            <option value="openSemicircle">Otvorený polkruh (oblúk)</option>
+          </select>
+          <div class="range-heading"><label for="size">Šírka / priemer</label><output id="sizeValue">1,5 m</output></div>
+          <input id="size" type="range" min="0.5" max="3.5" step="0.1" value="1.5">
+          <div class="range-heading"><label id="heightLabel" for="height">Hĺbka obdĺžnika</label><output id="heightValue">1,2 m</output></div>
+          <input id="height" type="range" min="0.5" max="3.5" step="0.1" value="1.2">
+          <div class="range-heading"><label for="rotation">Otočenie prierezu</label><output id="rotationValue">0°</output></div>
+          <input id="rotation" type="range" min="0" max="360" step="5" value="0">
+          <label class="check hollow-check"><input id="hollow" type="checkbox"><span>Dutý predmet</span></label>
+          <div class="range-heading"><label for="wall">Hrúbka steny</label><output id="wallValue">0,20 m</output></div>
+          <input id="wall" type="range" min="0.1" max="1.5" step="0.05" value="0.2">
+          <div class="range-heading"><label for="permeability">Relatívna permeabilita μ<sub>r</sub></label><output id="permeabilityValue">300</output></div>
+          <input id="permeability" type="range" min="1" max="1000" step="1" value="300">
+          <p class="microcopy">Dutina je vzduch (μ<sub>r</sub> = 1). Pri veľmi hrubej stene alebo malom predmete môže dutina zaniknúť. Konštantná μ<sub>r</sub> nezahŕňa saturáciu ani remanenciu.</p>
+        </div>
+        <div class="control-section">
+          <h3>Pole Zeme</h3>
+          <div class="range-heading"><label for="earthStrength">Horizontálna zložka</label><output id="earthStrengthValue">21 µT</output></div>
+          <input id="earthStrength" type="range" min="5" max="45" step="1" value="21">
+          <div class="range-heading"><label for="earthAngle">Smer geomagnetického severu</label><output id="earthAngleValue">0°</output></div>
+          <input id="earthAngle" type="range" min="-90" max="90" step="1" value="0">
+          <p class="microcopy">Na Slovensku má horizontálna zložka približne 21 µT, celková intenzita približne 49 µT.</p>
+        </div>
+        <div class="control-section final-section">
+          <h3>Zobrazenie</h3>
+          <label class="check"><input id="showLines" type="checkbox" checked><span>Siločiary</span></label>
+          <label class="check"><input id="showArrows" type="checkbox" checked><span>Smerové šípky</span></label>
+          <button id="resetScene" class="button reset" type="button">Obnoviť scénu</button>
+        </div>
+      </aside>
+    </main>
+
+    <section class="explanation" aria-labelledby="physics-title">
+      <div><p class="eyebrow">AKO TO POČÍTAME</p><h2 id="physics-title">Fyzika za obrázkom</h2></div>
+      <div class="explanation-copy">
+        <p>Bez elektrických prúdov platí <strong>∇ × H = 0</strong>, preto používame skalárny potenciál <strong>H = −∇φ</strong>. Z podmienky <strong>∇ · B = 0</strong> a vzťahu <strong>B = μH</strong> vychádza <strong>∇ · (μ∇φ) = 0</strong>. Rovnicu riešime na 2D mriežke metódou konečných objemov; na rozhraní vzduchu a železa používame harmonický priemer permeability.</p>
+        <p>Duté predmety majú železnú stenu a vzduchovú dutinu. Otvorený polkruh má iba oblúkovú stenu, takže pole môže vstupovať cez otvorený priemer. Hustota siločiar zodpovedá veľkosti <strong>B</strong>. Strelka sa v pokoji natočí podľa lokálneho poľa <strong>B</strong>. Statický predmet nespôsobí neustále náhodné „lietanie“, ale môže vytvoriť veľkú odchýlku alebo slabé pole v dutine.</p>
+        <p class="limitation">Hranice výpočtovej oblasti majú predpísané rovnomerné pole. Model nezahŕňa saturovanie železa, remanenciu, trojrozmerné okraje predmetov ani časový pohyb strelky.</p>
+      </div>
+    </section>
+  </div>
+  <script>
+(() => {
+  "use strict";
+
+  const W = 12, H = 8, NX = 241, NY = 161, DX = W / (NX - 1), DY = H / (NY - 1);
+  const count = NX * NY, TOLERANCE = 1e-6, LINE_FLUX = .34;
+  const canvas = document.getElementById("fieldCanvas");
+  const ctx = canvas.getContext("2d");
+  const el = id => document.getElementById(id);
+  const state = {
+    objects: [{ id: 1, x: 6.1, y: 4.15, shape: "rect", size: 1.5, height: 1.2, rotation: 0, hollow: false, wall: .2, mu: 300 }],
+    selected: 1, nextId: 2, compass: { x: 7.55, y: 5.25 },
+    strength: 21, angle: 0, showLines: true, showArrows: true,
+    phi: new Float64Array(count), mu: new Float64Array(count), bx: new Float32Array(count), by: new Float32Array(count), psi: new Float64Array(count),
+    iterations: 0, solving: false, drag: null, timer: null
+  };
+
+  const index = (i, j) => j * NX + i;
+  const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
+  const harmonic = (a, b) => 2 * a * b / (a + b);
+  const fmt = (x, digits = 1) => x.toLocaleString("sk-SK", { minimumFractionDigits: digits, maximumFractionDigits: digits });
+  const selectedObject = () => state.objects.find(o => o.id === state.selected);
+  const earthVector = () => ({ x: Math.sin(state.angle * Math.PI / 180), y: Math.cos(state.angle * Math.PI / 180) });
+  function localPoint(o, x, y) {
+    const angle = o.rotation * Math.PI / 180, c = Math.cos(angle), s = Math.sin(angle);
+    const dx = x - o.x, dy = y - o.y;
+    return { x: dx * c + dy * s, y: -dx * s + dy * c };
+  }
+
+  function vertices(o) {
+    const key = `${o.shape}:${o.size}:${o.height}:${o.wall}`;
+    if (o.vertexKey === key) return o.vertices;
+    const w = o.size / 2, h = o.height / 2;
+    let points;
+    if (o.shape === "rect") points = [[-w, -h], [w, -h], [w, h], [-w, h]];
+    else if (o.shape === "triangle") points = [[-w, -h], [w, -h], [0, h]];
+    else if (o.shape === "star") {
+      points = [];
+      for (let i = 0; i < 10; i++) {
+        const r = i % 2 ? w * .5 : w, a = Math.PI / 2 + i * Math.PI / 5;
+        points.push([r * Math.cos(a), r * Math.sin(a)]);
+      }
+    } else {
+      points = [];
+      for (let i = 0; i <= 48; i++) {
+        const a = i * Math.PI / 48;
+        points.push([w * Math.cos(a), w * Math.sin(a)]);
+      }
+      if (o.shape === "openSemicircle") {
+        const inner = Math.max(0, w - o.wall);
+        for (let i = 48; i >= 0; i--) {
+          const a = i * Math.PI / 48;
+          points.push([inner * Math.cos(a), inner * Math.sin(a)]);
+        }
+      }
+    }
+    o.vertexKey = key; o.vertices = points;
+    return points;
+  }
+
+  function polygonContains(points, x, y) {
+    let inside = false;
+    for (let i = 0, j = points.length - 1; i < points.length; j = i++) {
+      const a = points[i], b = points[j];
+      if ((a[1] > y) !== (b[1] > y) && x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0]) inside = !inside;
+    }
+    return inside;
+  }
+
+  function boundaryDistance(points, x, y) {
+    let nearest = Infinity;
+    for (let i = 0; i < points.length; i++) {
+      const a = points[i], b = points[(i + 1) % points.length];
+      const dx = b[0] - a[0], dy = b[1] - a[1];
+      const t = clamp(((x - a[0]) * dx + (y - a[1]) * dy) / (dx * dx + dy * dy), 0, 1);
+      nearest = Math.min(nearest, Math.hypot(x - a[0] - t * dx, y - a[1] - t * dy));
+    }
+    return nearest;
+  }
+
+  function insideOuter(o, x, y) {
+    const p = localPoint(o, x, y);
+    if (o.shape === "circle") return Math.hypot(p.x, p.y) <= o.size / 2;
+    if (o.shape === "openSemicircle") {
+      const r = Math.hypot(p.x, p.y);
+      return p.y >= 0 && r <= o.size / 2 && r >= Math.max(0, o.size / 2 - o.wall);
+    }
+    if (o.shape === "rect") return Math.abs(p.x) <= o.size / 2 && Math.abs(p.y) <= o.height / 2;
+    return polygonContains(vertices(o), p.x, p.y);
+  }
+
+  function isMaterial(o, x, y) {
+    const p = localPoint(o, x, y);
+    if (o.shape === "openSemicircle") {
+      const r = Math.hypot(p.x, p.y);
+      return p.y >= 0 && r <= o.size / 2 && r >= Math.max(0, o.size / 2 - o.wall);
+    }
+    let distance;
+    if (o.shape === "circle") {
+      distance = o.size / 2 - Math.hypot(p.x, p.y);
+    } else if (o.shape === "rect") {
+      if (Math.abs(p.x) > o.size / 2 || Math.abs(p.y) > o.height / 2) return false;
+      distance = Math.min(o.size / 2 - Math.abs(p.x), o.height / 2 - Math.abs(p.y));
+    } else {
+      const points = vertices(o);
+      if (!polygonContains(points, p.x, p.y)) return false;
+      distance = boundaryDistance(points, p.x, p.y);
+    }
+    return distance >= 0 && (!o.hollow || distance <= o.wall);
+  }
+
+  function buildMaterials() {
+    state.mu.fill(1);
+    for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) {
+      const x = i * DX, y = j * DY;
+      for (const o of state.objects) if (isMaterial(o, x, y)) state.mu[index(i, j)] = o.mu;
+    }
+  }
+
+  function solve() {
+    state.solving = true;
+    el("calcBadge").textContent = "Počítam pole…";
+    buildMaterials();
+    const v = earthVector(), p = state.phi, m = state.mu;
+    const east = new Float64Array(count), north = new Float64Array(count), diag = new Float64Array(count);
+    for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) {
+      const k = index(i, j);
+      if (i < NX - 1) east[k] = harmonic(m[k], m[k + 1]);
+      if (j < NY - 1) north[k] = harmonic(m[k], m[k + NX]);
+      if (i === 0 || i === NX - 1 || j === 0 || j === NY - 1) p[k] = -(v.x * (i * DX - W / 2) + v.y * (j * DY - H / 2));
+    }
+    // Conjugate gradients with incomplete Cholesky for ∇·(μ∇φ)=0; harmonic face μ conserves normal flux.
+    // r, z and q stay zero on the boundary, where φ is prescribed.
+    const r = new Float64Array(count), z = new Float64Array(count), q = new Float64Array(count), Aq = new Float64Array(count);
+    // First and last interior node of row j. Loops are written out: a callback per node is several times slower.
+    const first = j => index(1, j), last = j => index(NX - 2, j);
+    const applyRow = (u, out, j) => {
+      for (let k = first(j), end = last(j); k <= end; k++)
+        out[k] = east[k] * (u[k] - u[k + 1]) + east[k - 1] * (u[k] - u[k - 1]) + north[k] * (u[k] - u[k + NX]) + north[k - NX] * (u[k] - u[k - NX]);
+    };
+    for (let j = 1; j < NY - 1; j++) {
+      applyRow(p, r, j);
+      for (let k = first(j), end = last(j); k <= end; k++) {
+        r[k] = -r[k];
+        let value = east[k] + east[k - 1] + north[k] + north[k - NX];
+        if (diag[k - 1]) value -= east[k - 1] * east[k - 1] / diag[k - 1];
+        if (diag[k - NX]) value -= north[k - NX] * north[k - NX] / diag[k - NX];
+        diag[k] = value;
+      }
+    }
+    const precondition = () => {
+      for (let j = 1; j < NY - 1; j++) for (let k = first(j), end = last(j); k <= end; k++)
+        z[k] = (r[k] + east[k - 1] * z[k - 1] + north[k - NX] * z[k - NX]) / diag[k];
+      let rz = 0;
+      for (let j = NY - 2; j > 0; j--) for (let k = last(j), end = first(j); k >= end; k--) {
+        z[k] += (east[k] * z[k + 1] + north[k] * z[k + NX]) / diag[k];
+        rz += r[k] * z[k];
+      }
+      return rz;
+    };
+    // rz is the squared error estimate in the energy norm; W·H is the energy of the undisturbed field.
+    const limit = 1500, goal = TOLERANCE ** 2 * W * H;
+    let rz = precondition(), iter = 0;
+    q.set(z);
+    for (; iter < limit && rz > goal; iter++) {
+      let qAq = 0;
+      for (let j = 1; j < NY - 1; j++) {
+        applyRow(q, Aq, j);
+        for (let k = first(j), end = last(j); k <= end; k++) qAq += q[k] * Aq[k];
+      }
+      const alpha = rz / qAq;
+      for (let k = NX; k < count - NX; k++) { p[k] += alpha * q[k]; r[k] -= alpha * Aq[k]; }
+      const next = precondition(), beta = next / rz;
+      for (let k = NX; k < count - NX; k++) q[k] = z[k] + beta * q[k];
+      rz = next;
+    }
+    state.iterations = iter;
+    for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) {
+      const k = index(i, j), l = index(Math.max(i - 1, 0), j), r = index(Math.min(i + 1, NX - 1), j);
+      const b = index(i, Math.max(j - 1, 0)), t = index(i, Math.min(j + 1, NY - 1));
+      const hx = -(p[r] - p[l]) / ((Math.min(i + 1, NX - 1) - Math.max(i - 1, 0)) * DX);
+      const hy = -(p[t] - p[b]) / ((Math.min(j + 1, NY - 1) - Math.max(j - 1, 0)) * DY);
+      // In isotropic media B and H have the same direction. Store H so
+      // interpolation beside an interface does not mix vastly different μB.
+      state.bx[k] = hx;
+      state.by[k] = hy;
+    }
+    buildFluxFunction();
+    state.solving = false;
+    el("calcBadge").textContent = `${rz > goal ? "≈ " : ""}${state.iterations} iterácií · mriežka ${NX} × ${NY}`;
+    draw();
+  }
+
+  // Flux function ψ at cell corners (i+½, j+½): Bx = ∂ψ/∂y, By = −∂ψ/∂x.
+  // It is summed from the solver's own face fluxes, so its contours are lines of B
+  // and equal steps of ψ carry equal flux: denser lines mean a stronger field.
+  function buildFluxFunction() {
+    const p = state.phi, m = state.mu, psi = state.psi;
+    psi[0] = 0;
+    for (let i = 1; i < NX - 1; i++) {
+      const k = index(i, 0);
+      psi[k] = psi[k - 1] + harmonic(m[k], m[k + NX]) * (p[k + NX] - p[k]) * DX / DY;
+    }
+    for (let j = 1; j < NY - 1; j++) for (let i = 0; i < NX - 1; i++) {
+      const k = index(i, j);
+      psi[k] = psi[k - NX] - harmonic(m[k], m[k + 1]) * (p[k + 1] - p[k]) * DY / DX;
+    }
+  }
+
+  function scheduleSolve(immediate = false) {
+    clearTimeout(state.timer);
+    if (immediate) solve();
+    else { el("calcBadge").textContent = "Počítam pole…"; state.timer = setTimeout(solve, 75); }
+  }
+
+  function sample(x, y) {
+    const u = clamp(x / DX, 0, NX - 1.001), v = clamp(y / DY, 0, NY - 1.001);
+    const i = Math.floor(u), j = Math.floor(v), a = u - i, b = v - j;
+    const interp = arr => {
+      const q = index(i, j);
+      return (1 - b) * ((1 - a) * arr[q] + a * arr[q + 1]) + b * ((1 - a) * arr[q + NX] + a * arr[q + NX + 1]);
+    };
+    return { x: interp(state.bx), y: interp(state.by) };
+  }
+
+  function dimensions() {
+    const rect = canvas.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const width = Math.max(1, Math.round(rect.width * dpr)), height = Math.max(1, Math.round(rect.height * dpr));
+    if (canvas.width !== width || canvas.height !== height) { canvas.width = width; canvas.height = height; }
+    return { width, height, dpr, sx: width / W, sy: height / H };
+  }
+
+  function drawLines(d) {
+    const psi = state.psi, center = psi[index(NX >> 1, NY >> 1)];
+    ctx.save(); ctx.lineWidth = Math.max(1, d.width / 950); ctx.strokeStyle = "rgba(107,213,231,.60)";
+    ctx.beginPath();
+    // Marching triangles over the cells of ψ: each triangle has at most one segment per level.
+    const triangle = (x1, y1, a, x2, y2, b, x3, y3, c) => {
+      const first = Math.ceil((Math.min(a, b, c) - center) / LINE_FLUX), last = Math.floor((Math.max(a, b, c) - center) / LINE_FLUX);
+      for (let n = first; n <= last; n++) {
+        const level = center + n * LINE_FLUX;
+        let started = false;
+        const edge = (xa, ya, va, xb, yb, vb) => {
+          if ((va < level) === (vb < level)) return;
+          const t = (level - va) / (vb - va);
+          const px = (xa + t * (xb - xa) + .5) * DX * d.sx, py = d.height - (ya + t * (yb - ya) + .5) * DY * d.sy;
+          if (started) ctx.lineTo(px, py); else { ctx.moveTo(px, py); started = true; }
+        };
+        edge(x1, y1, a, x2, y2, b); edge(x2, y2, b, x3, y3, c); edge(x3, y3, c, x1, y1, a);
+      }
+    };
+    for (let j = 0; j < NY - 2; j++) for (let i = 0; i < NX - 2; i++) {
+      const k = index(i, j), sw = psi[k], se = psi[k + 1], nw = psi[k + NX], ne = psi[k + NX + 1];
+      triangle(i, j, sw, i + 1, j, se, i + 1, j + 1, ne);
+      triangle(i, j, sw, i + 1, j + 1, ne, i, j + 1, nw);
+    }
+    ctx.stroke(); ctx.restore();
+  }
+
+  function drawArrow(x, y, ux, uy, length, color, width = 1.5) {
+    ctx.strokeStyle = color; ctx.lineWidth = width; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(x - ux * length * .5, y - uy * length * .5); ctx.lineTo(x + ux * length * .5, y + uy * length * .5); ctx.stroke();
+    const tx = x + ux * length * .5, ty = y + uy * length * .5, head = Math.max(4, length * .25);
+    ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(tx - ux * head - uy * head * .55, ty - uy * head + ux * head * .55);
+    ctx.moveTo(tx, ty); ctx.lineTo(tx - ux * head + uy * head * .55, ty - uy * head - ux * head * .55); ctx.stroke();
+  }
+
+  function drawArrows(d) {
+    for (let y = .7; y < H; y += 1.15) for (let x = .65; x < W; x += 1.15) {
+      if (state.objects.some(o => isMaterial(o, x, y))) continue;
+      const f = sample(x, y), magnitude = Math.hypot(f.x, f.y);
+      if (magnitude < .02) continue;
+      drawArrow(x * d.sx, d.height - y * d.sy, f.x / magnitude, -f.y / magnitude, Math.min(d.sx, d.sy) * .26, "rgba(180,227,232,.72)", Math.max(1, d.width / 1050));
+    }
+  }
+
+  function drawObjects(d) {
+    for (const o of state.objects) {
+      const x = o.x * d.sx, y = d.height - o.y * d.sy, active = o.id === state.selected;
+      ctx.save(); ctx.beginPath();
+      if (o.shape === "circle") ctx.ellipse(x, y, o.size * d.sx / 2, o.size * d.sy / 2, 0, 0, Math.PI * 2);
+      else {
+        const angle = o.rotation * Math.PI / 180, c = Math.cos(angle), s = Math.sin(angle);
+        vertices(o).forEach(([lx, ly], i) => {
+          const px = x + (lx * c - ly * s) * d.sx;
+          const py = y - (lx * s + ly * c) * d.sy;
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        });
+        ctx.closePath();
+      }
+      if (o.hollow && o.shape !== "openSemicircle") {
+        ctx.save(); ctx.clip(); ctx.lineJoin = "round";
+        ctx.lineWidth = 2 * o.wall * Math.min(d.sx, d.sy);
+        ctx.strokeStyle = "rgba(190,121,76,.88)"; ctx.stroke();
+        ctx.restore();
+      } else { ctx.fillStyle = "rgba(190,121,76,.80)"; ctx.fill(); }
+      ctx.lineWidth = active ? 3 : 1.5; ctx.strokeStyle = active ? "#fbd4a8" : "#e2aa79"; ctx.stroke();
+      if (!o.hollow && o.shape !== "openSemicircle") {
+        ctx.clip(); ctx.strokeStyle = "rgba(255,229,185,.14)"; ctx.lineWidth = 1;
+        for (let t = -220; t < 220; t += 12) { ctx.beginPath(); ctx.moveTo(x + t, y - 130); ctx.lineTo(x + t + 180, y + 130); ctx.stroke(); }
+      }
+      ctx.restore();
+    }
+  }
+
+  function drawObjectLabels(d) {
+    ctx.save(); ctx.lineJoin = "round"; ctx.lineWidth = 4 * d.dpr; ctx.strokeStyle = "rgba(30,20,14,.8)";
+    for (const o of state.objects) {
+      const x = o.x * d.sx, y = d.height - o.y * d.sy;
+      ctx.fillStyle = "#ffe4bd"; ctx.font = `${Math.max(11, d.width / 85)}px system-ui`; ctx.textAlign = "center";
+      const open = o.shape === "openSemicircle";
+      const label = `Fe · μᵣ ${o.mu}${open ? " · otvorený" : o.hollow ? " · dutý" : ""}`;
+      const ly = open || o.hollow ? y + Math.max(o.size, o.height) * d.sy / 2 + 16 * d.dpr : y + 4 * d.dpr;
+      ctx.strokeText(label, x, ly); ctx.fillText(label, x, ly);
+    }
+    ctx.restore();
+  }
+
+  function compassField() {
+    const c = state.compass;
+    if (state.objects.some(o => isMaterial(o, c.x, c.y))) return null;
+    const f = sample(c.x, c.y), magnitude = Math.hypot(f.x, f.y);
+    return { ...f, magnitude, bearing: Math.atan2(f.x, f.y) * 180 / Math.PI };
+  }
+
+  function drawCompass(d) {
+    const c = state.compass, x = c.x * d.sx, y = d.height - c.y * d.sy, r = clamp(d.width / d.dpr / 26, 19, 39) * d.dpr;
+    const f = compassField(), a = f ? Math.atan2(f.x, f.y) : state.angle * Math.PI / 180;
+    ctx.save(); ctx.shadowColor = "#0009"; ctx.shadowBlur = 17; ctx.shadowOffsetY = 5;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fillStyle = "#102b3a"; ctx.fill(); ctx.shadowColor = "transparent";
+    ctx.lineWidth = 3; ctx.strokeStyle = "#f0d489"; ctx.stroke();
+    ctx.beginPath(); ctx.arc(x, y, r * .77, 0, Math.PI * 2); ctx.strokeStyle = "#486475"; ctx.lineWidth = 1; ctx.stroke();
+    ctx.fillStyle = "#e6f0ec"; ctx.font = `700 ${Math.round(r * .3)}px system-ui`; ctx.textAlign = "center"; ctx.fillText("N", x, y - r * .77);
+    const ux = Math.sin(a), uy = -Math.cos(a), px = -uy, py = ux;
+    ctx.beginPath(); ctx.moveTo(x + ux * r * .63, y + uy * r * .63); ctx.lineTo(x + px * r * .18, y + py * r * .18); ctx.lineTo(x - px * r * .18, y - py * r * .18); ctx.closePath(); ctx.fillStyle = "#f3a780"; ctx.fill();
+    ctx.beginPath(); ctx.moveTo(x - ux * r * .6, y - uy * r * .6); ctx.lineTo(x + px * r * .18, y + py * r * .18); ctx.lineTo(x - px * r * .18, y - py * r * .18); ctx.closePath(); ctx.fillStyle = "#9cbed2"; ctx.fill();
+    ctx.beginPath(); ctx.arc(x, y, 3, 0, Math.PI * 2); ctx.fillStyle = "#fff4d8"; ctx.fill(); ctx.restore();
+  }
+
+  function updateReadout() {
+    const f = compassField();
+    if (!f) {
+      el("deviation").textContent = "—"; el("localField").textContent = "—"; el("bearing").textContent = "—";
+      el("behavior").textContent = "Kompas v železe"; el("behaviorDetail").textContent = "Presuňte ho mimo predmet"; return;
+    }
+    const round = x => Math.round(x * 10) / 10 || 0;
+    const deviation = round(((f.bearing - state.angle + 540) % 360) - 180);
+    el("deviation").textContent = `${deviation > 0 ? "+" : ""}${fmt(deviation)}°`;
+    el("localField").textContent = `${fmt(f.magnitude * state.strength)} µT`;
+    el("bearing").textContent = `${fmt(round(f.bearing + 360) % 360)}°`;
+    const ratio = f.magnitude;
+    let behavior = "Ukazuje na sever", detail = "mimo výrazného rušenia";
+    if (ratio < .1) { behavior = "Slabé pole"; detail = "malé rušenie môže zmeniť smer"; }
+    else if (Math.abs(deviation) > 45) { behavior = "Veľká chyba smeru"; detail = "strelka ukazuje výrazne inde"; }
+    else if (Math.abs(deviation) > 5) { behavior = "Odklonená strelka"; detail = "železo mení miestny smer"; }
+    el("behavior").textContent = behavior; el("behaviorDetail").textContent = detail;
+  }
+
+  function draw() {
+    const d = dimensions();
+    const grd = ctx.createLinearGradient(0, 0, d.width, d.height); grd.addColorStop(0, "#0a2a39"); grd.addColorStop(1, "#071723");
+    ctx.fillStyle = grd; ctx.fillRect(0, 0, d.width, d.height);
+    ctx.strokeStyle = "rgba(115,170,184,.08)"; ctx.lineWidth = 1;
+    for (let x = 1; x < W; x++) { ctx.beginPath(); ctx.moveTo(x * d.sx, 0); ctx.lineTo(x * d.sx, d.height); ctx.stroke(); }
+    for (let y = 1; y < H; y++) { ctx.beginPath(); ctx.moveTo(0, y * d.sy); ctx.lineTo(d.width, y * d.sy); ctx.stroke(); }
+    drawObjects(d);
+    if (state.showLines) drawLines(d);
+    if (state.showArrows) drawArrows(d);
+    drawObjectLabels(d); drawCompass(d); updateReadout();
+    ctx.fillStyle = "#7897a7"; ctx.font = `${Math.max(10, d.width / 100)}px system-ui`; ctx.textAlign = "right";
+    ctx.fillText("12 m × 8 m", d.width - 14, d.height - 15);
+  }
+
+  function renderObjectList() {
+    const list = el("objectList"); list.replaceChildren();
+    const names = { rect: "obdĺžnik", circle: "kruh", triangle: "trojuholník", star: "hviezdica", semicircle: "polkruh", openSemicircle: "otvorený polkruh" };
+    for (const [i, o] of state.objects.entries()) {
+      const row = document.createElement("div"); row.className = `object-row${o.id === state.selected ? " active" : ""}`;
+      const select = document.createElement("button"); select.type = "button"; select.className = "object-select";
+      select.innerHTML = `<span class="object-swatch"></span>Predmet ${i + 1} · ${names[o.shape]}${o.hollow && o.shape !== "openSemicircle" ? " · dutý" : ""}`;
+      select.addEventListener("click", () => { state.selected = o.id; syncControls(); renderObjectList(); draw(); });
+      row.appendChild(select);
+      const remove = document.createElement("button"); remove.type = "button"; remove.className = "remove-object"; remove.setAttribute("aria-label", `Odstrániť predmet ${i + 1}`); remove.textContent = "×";
+      remove.addEventListener("click", () => { state.objects = state.objects.filter(q => q.id !== o.id); if (state.selected === o.id) state.selected = state.objects[0]?.id ?? null; renderObjectList(); syncControls(); scheduleSolve(); });
+      row.appendChild(remove); list.appendChild(row);
+    }
+  }
+
+  function syncControls() {
+    const o = selectedObject();
+    for (const id of ["shape", "size", "height", "rotation", "hollow", "wall", "permeability"]) el(id).disabled = !o;
+    if (o) {
+      el("shape").value = o.shape; el("size").value = o.size; el("height").value = o.height;
+      el("rotation").value = o.rotation; el("hollow").checked = o.hollow || o.shape === "openSemicircle"; el("wall").value = o.wall;
+      el("permeability").value = o.mu;
+    }
+    el("height").disabled = !o || !["rect", "triangle"].includes(o.shape);
+    el("rotation").disabled = !o || o.shape === "circle";
+    el("hollow").disabled = !o || o.shape === "openSemicircle";
+    el("wall").disabled = !o || (!o.hollow && o.shape !== "openSemicircle");
+    el("heightLabel").textContent = o?.shape === "triangle" ? "Výška trojuholníka" : o?.shape === "rect" ? "Hĺbka obdĺžnika" : "Výška prierezu";
+    el("sizeValue").textContent = o ? `${fmt(o.size)} m` : "—";
+    el("heightValue").textContent = o && ["rect", "triangle"].includes(o.shape) ? `${fmt(o.height)} m` : "—";
+    el("rotationValue").textContent = o ? `${o.rotation}°` : "—";
+    el("wallValue").textContent = o ? `${fmt(o.wall, 2)} m` : "—";
+    el("permeabilityValue").textContent = o ? `${o.mu}` : "—";
+    el("earthStrengthValue").textContent = `${state.strength} µT`;
+    el("earthAngleValue").textContent = `${state.angle}°`;
+  }
+
+  function pointFromEvent(e) {
+    const r = canvas.getBoundingClientRect();
+    return { x: clamp((e.clientX - r.left) / r.width * W, 0, W), y: clamp((1 - (e.clientY - r.top) / r.height) * H, 0, H) };
+  }
+
+  function pointerDown(e) {
+    const p = pointFromEvent(e);
+    if (Math.hypot((p.x - state.compass.x) / W * canvas.clientWidth, (p.y - state.compass.y) / H * canvas.clientHeight) < 48) {
+      state.drag = { type: "compass", dx: p.x - state.compass.x, dy: p.y - state.compass.y };
+    } else {
+      const object = [...state.objects].reverse().find(o => insideOuter(o, p.x, p.y));
+      if (object) { state.selected = object.id; state.drag = { type: "object", id: object.id, dx: p.x - object.x, dy: p.y - object.y }; renderObjectList(); syncControls(); }
+    }
+    if (state.drag) { canvas.setPointerCapture(e.pointerId); canvas.style.cursor = "grabbing"; }
+  }
+
+  function pointerMove(e) {
+    const p = pointFromEvent(e);
+    if (!state.drag) {
+      canvas.style.cursor = Math.hypot((p.x - state.compass.x) / W * canvas.clientWidth, (p.y - state.compass.y) / H * canvas.clientHeight) < 48 || state.objects.some(o => insideOuter(o, p.x, p.y)) ? "grab" : "default";
+      return;
+    }
+    if (state.drag.type === "compass") {
+      state.compass.x = clamp(p.x - state.drag.dx, .4, W - .4); state.compass.y = clamp(p.y - state.drag.dy, .4, H - .4); draw();
+    } else {
+      const o = state.objects.find(q => q.id === state.drag.id);
+      if (o) { o.x = clamp(p.x - state.drag.dx, .5, W - .5); o.y = clamp(p.y - state.drag.dy, .5, H - .5); scheduleSolve(); draw(); }
+    }
+  }
+
+  function reset() {
+    state.objects = [{ id: 1, x: 6.1, y: 4.15, shape: "rect", size: 1.5, height: 1.2, rotation: 0, hollow: false, wall: .2, mu: 300 }];
+    state.selected = 1; state.nextId = 2; state.compass = { x: 7.55, y: 5.25 }; state.strength = 21; state.angle = 0;
+    state.showLines = true; state.showArrows = true;
+    el("earthStrength").value = 21; el("earthAngle").value = 0; el("showLines").checked = true; el("showArrows").checked = true;
+    state.phi.fill(0); renderObjectList(); syncControls(); scheduleSolve(true);
+  }
+
+  for (const [id, key, parse] of [["shape", "shape", String], ["size", "size", Number], ["height", "height", Number], ["rotation", "rotation", Number], ["wall", "wall", Number], ["permeability", "mu", Number]]) {
+    el(id).addEventListener(id === "shape" ? "change" : "input", e => {
+      const o = selectedObject(); if (!o) return; o[key] = parse(e.target.value); syncControls(); if (id === "shape") renderObjectList(); scheduleSolve();
+    });
+  }
+  el("hollow").addEventListener("change", e => { const o = selectedObject(); if (!o || o.shape === "openSemicircle") return; o.hollow = e.target.checked; syncControls(); renderObjectList(); scheduleSolve(); });
+  el("earthStrength").addEventListener("input", e => { state.strength = Number(e.target.value); syncControls(); draw(); });
+  el("earthAngle").addEventListener("input", e => { state.angle = Number(e.target.value); syncControls(); scheduleSolve(); });
+  el("showLines").addEventListener("change", e => { state.showLines = e.target.checked; draw(); });
+  el("showArrows").addEventListener("change", e => { state.showArrows = e.target.checked; draw(); });
+  el("addObject").addEventListener("click", () => {
+    const id = state.nextId++; state.objects.push({ id, x: 3 + (id % 3) * .7, y: 3.1 + (id % 2) * .5, shape: "circle", size: 1, height: 1, rotation: 0, hollow: false, wall: .2, mu: 300 });
+    state.selected = id; renderObjectList(); syncControls(); scheduleSolve();
+  });
+  el("resetScene").addEventListener("click", reset);
+  canvas.addEventListener("pointerdown", pointerDown);
+  canvas.addEventListener("pointermove", pointerMove);
+  canvas.addEventListener("pointerup", () => { state.drag = null; canvas.style.cursor = "default"; });
+  canvas.addEventListener("pointercancel", () => { state.drag = null; canvas.style.cursor = "default"; });
+  window.addEventListener("resize", draw);
+  reset();
+})();
+
+</script>
+</body>
+</html>
