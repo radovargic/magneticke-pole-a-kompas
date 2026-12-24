@@ -21,3 +21,8 @@ Field lines are contours of the flux function computed from the fluxes through t
 - Around a solid cylinder 2 m in diameter, the field differs from the analytic solution for unbounded space by about 5–6%, mainly because a uniform field is prescribed at the edges of the area.
 - The field inside a cavity is overestimated compared with the analytic solution: by about 40% for a 0.1 m wall and about 13% for a 0.5 m wall.
 - Objects are infinitely tall columns. The model leaves out saturation, remanence and the motion of the needle over time.
+
+## Install and offline use
+
+The web version is a PWA. In Chrome on Android, open the menu ⋮ → **Add to Home screen** → **Install**. After the first visit it also works without a connection.
+Files available offline are listed in `sw.js`; add any new app file there.
